@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Great Gay Migration 🏳️‍🌈</title>
+  <style>
+    :root {
+      --bg: #0d0d14;
+      --card: #16161f;
+      --card2: #1e1e2b;
+      --border: #2a2a3d;
+      --text: #f0f0f8;
+      --muted: #7a7a9a;
+      --primary: #8b5cf6;
+      --primary-glow: #7c3aed33;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --power: #fbbf24;
+      --buffer: #64748b;
+      --p1: #f97316; --p2: #22c55e; --p3: #3b82f6;
+      --p4: #a855f7; --p5: #ec4899; --p6: #14b8a6; --p7: #f59e0b; --p8: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(160deg, #0d0d14 0%, #1a0a2e 60%, #0d1a2e 100%);
+      padding: 1.5rem 1rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 200;
+    }
+    .rainbow-bar {
+      height: 4px;
+      background: linear-gradient(90deg,#f97316,#eab308,#22c55e,#3b82f6,#a855f7,#ec4899);
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+    header h1 span { background: linear-gradient(90deg,#a78bfa,#ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .countdown-bar {
+      display: flex; justify-content: center; align-items: center; gap: 1.5rem;
+      margin-top: 0.6rem; flex-wrap: wrap;
+    }
+    .countdown-chip {
+      background: var(--primary-glow);
+      border: 1px solid var(--primary);
+      border-radius: 20px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.85rem; font-weight: 700;
+    }
+    .countdown-chip span { color: var(--primary); }
+    .progress-summary {
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .progress-summary strong { color: var(--success); }
+
+    /* ── OVERALL PROGRESS BAR ── */
+    .overall-progress {
+      padding: 0.75rem 1rem 0;
+      max-width: 680px; margin: 0 auto;
+    }
+    .prog-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .prog-track { background: var(--border); border-radius: 10px; height: 8px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg,#8b5cf6,#ec4899); transition: width 0.4s ease; }
+
+    /* ── MAIN LAYOUT ── */
+    main { max-width: 680px; margin: 0 auto; padding: 1rem; }
+
+    /* ── PHASE HEADER ── */
+    .phase-header {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin: 1.5rem 0 0.5rem; padding: 0.6rem 0.8rem;
+      border-radius: 10px; border-left: 4px solid;
+    }
+    .phase-header .phase-icon { font-size: 1.2rem; }
+    .phase-header h2 { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .phase-header p { font-size: 0.75rem; color: var(--muted); }
+    .phase-days { margin-left: auto; font-size: 0.7rem; font-weight: 600; opacity: 0.7; }
+
+    /* ── SUPPLY BOX ── */
+    .supply-box {
+      background: #1a1a0e; border: 1px solid #3d3d00; border-radius: 8px;
+      padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; font-size: 0.8rem;
+    }
+    .supply-box strong { color: var(--warn); display: block; margin-bottom: 0.3rem; }
+    .supply-box ul { padding-left: 1.2rem; color: #d4c896; }
+    .supply-box li { margin-bottom: 0.15rem; }
+
+    /* ── DAY CARD ── */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .day-card.done { border-color: var(--success); opacity: 0.7; }
+    .day-card.power-day { border-color: var(--power) !important; }
+    .day-card.buffer-day { opacity: 0.8; }
+
+    .day-header {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer; user-select: none;
+    }
+    .day-header:hover { background: var(--card2); }
+
+    .day-num {
+      min-width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem;
+      background: var(--card2); border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .day-card.power-day .day-num { background: #2a1f00; border-color: var(--power); color: var(--power); }
+    .day-card.buffer-day .day-num { color: var(--muted); }
+    .day-card.done .day-num { background: #0a2a1a; border-color: var(--success); color: var(--success); }
+
+    .day-meta { flex: 1; min-width: 0; }
+    .day-meta .day-date { font-size: 0.72rem; color: var(--muted); }
+    .day-meta .day-title { font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .day-meta .day-avail { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+
+    .day-badges { display: flex; gap: 0.3rem; flex-shrink: 0; align-items: center; }
+    .badge {
+      padding: 0.15rem 0.4rem; border-radius: 4px;
+      font-size: 0.65rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-power { background: #2a1f00; color: var(--power); border: 1px solid var(--power); }
+    .badge-buffer { background: #1a1a2a; color: var(--muted); border: 1px solid var(--border); }
+    .badge-done { background: #0a2a1a; color: var(--success); border: 1px solid var(--success); }
+    .badge-move { background: #2a0a1a; color: #f472b6; border: 1px solid #f472b6; }
+
+    .chevron { color: var(--muted); transition: transform 0.2s; flex-shrink: 0; font-size: 0.8rem; }
+    .day-card.open .chevron { transform: rotate(180deg); }
+
+    /* ── DAY BODY ── */
+    .day-body { display: none; padding: 0 1rem 1rem; border-top: 1px solid var(--border); }
+    .day-card.open .day-body { display: block; }
+
+    .avail-note {
+      font-size: 0.75rem; color: #7dd3fc;
+      background: #0a1a2a; border: 1px solid #1e3a5f;
+      border-radius: 6px; padding: 0.4rem 0.7rem;
+      margin: 0.6rem 0;
+    }
+
+    /* ── SESSION BLOCKS ── */
+    .session {
+      margin: 0.6rem 0;
+      border-radius: 8px; overflow: hidden;
+    }
+    .session-header {
+      padding: 0.4rem 0.7rem;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .session-time { color: var(--muted); font-weight: 400; margin-left: auto; }
+
+    .session-work .session-header { background: #1a1a2a; color: var(--text); border-left: 3px solid var(--primary); }
+    .session-break .session-header { background: #0a1a0a; color: var(--success); border-left: 3px solid var(--success); }
+    .session-meal .session-header { background: #1a0a0a; color: #fca5a5; border-left: 3px solid #ef4444; }
+
+    .session-tasks { padding: 0.4rem 0.7rem 0.5rem; background: var(--card2); }
+
+    .task-item {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-item:hover { background: #ffffff08; border-radius: 4px; }
+
+    .task-check {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+      border: 2px solid var(--border); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; background: var(--card);
+    }
+    .task-item.checked .task-check {
+      background: var(--success); border-color: var(--success);
+    }
+    .task-item.checked .task-check::after { content: '✓'; color: #fff; font-size: 0.7rem; font-weight: 900; }
+    .task-text { font-size: 0.82rem; line-height: 1.4; }
+    .task-item.checked .task-text { color: var(--muted); text-decoration: line-through; }
+
+    /* ── DONE BANNER ── */
+    .done-banner {
+      margin-top: 0.7rem;
+      background: linear-gradient(135deg, #0a1a0a, #0d2010);
+      border: 1px solid var(--success);
+      border-radius: 8px; padding: 0.7rem;
+      font-size: 0.8rem;
+    }
+    .done-banner .done-cta {
+      font-weight: 700; color: var(--success); font-size: 0.85rem;
+    }
+    .done-banner .affirmation { color: var(--muted); margin-top: 0.2rem; }
+
+    .mark-done-btn {
+      margin-top: 0.6rem; width: 100%;
+      background: var(--card2); border: 1px solid var(--border);
+      color: var(--text); padding: 0.5rem; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mark-done-btn:hover { background: #0a2a1a; border-color: var(--success); color: var(--success); }
+    .mark-done-btn.is-done { background: #0a2a1a; border-color: var(--success); color: var(--success); }
+
+    /* ── POWER DAY GLOW ── */
+    .day-card.power-day {
+      box-shadow: 0 0 0 1px #fbbf2444, 0 4px 20px #fbbf2418;
+    }
+
+    /* ── MOVE DAY SPECIAL ── */
+    .day-card.move-day {
+      border-color: #f472b6 !important;
+      box-shadow: 0 0 0 1px #f472b644, 0 4px 30px #f472b620;
+    }
+    .day-card.move-day .day-num { background: #2a0a1a; border-color: #f472b6; color: #f472b6; }
+
+    /* ── PHASE COLORS ── */
+    .phase-1 { border-color: var(--p1); background: #1a0d00; }
+    .phase-2 { border-color: var(--p2); background: #001a0d; }
+    .phase-3 { border-color: var(--p3); background: #00102a; }
+    .phase-4 { border-color: var(--p4); background: #14001a; }
+    .phase-5 { border-color: var(--p5); background: #1a0010; }
+    .phase-6 { border-color: var(--p6); background: #001a18; }
+    .phase-7 { border-color: var(--p7); background: #1a1000; }
+    .phase-8 { border-color: var(--p8); background: #1a0000; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem 1rem;
+      color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    footer strong { color: var(--primary); }
+
+    /* ── RESET BTN ── */
+    .reset-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); padding: 0.3rem 0.7rem;
+      border-radius: 6px; font-size: 0.7rem; cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+    @media (max-width: 400px) {
+      .day-meta .day-title { font-size: 0.8rem; }
+      .day-badges .badge { display: none; }
+      .day-badges .badge:first-child { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="rainbow-bar"></div>
+  <h1>The <span>Great Gay Migration</span> 🏳️‍🌈</h1>
+  <div class="countdown-bar">
+    <div class="countdown-chip">Day <span id="today-day-num">—</span> of 40</div>
+    <div class="countdown-chip"><span id="days-left">—</span> days to Texas</div>
+    <div class="progress-summary">
+      <strong id="tasks-done-count">0</strong> tasks checked off
+    </div>
+  </div>
+</header>
+
+<div class="overall-progress">
+  <div class="prog-label">
+    <span>Overall Progress</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<main id="schedule-root"></main>
+
+<footer>
+  <p>Made with love for <strong>Key, Darrell & Christopher</strong> 🏳️‍🌈</p>
+  <p style="margin-top:0.3rem;">Texas is waiting. You've got this. Every box checked is a win.</p>
+  <button class="reset-btn" onclick="resetProgress()">Reset all progress</button>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// SCHEDULE DATA
+// ─────────────────────────────────────────────
+const MOVE_DATE = new Date('2026-04-24');
+const TODAY = new Date('2026-03-16');
+
+const PHASES = [
+  { num:1, name:"Phase 1: Mission Control",    emoji:"🗺️",  color:"var(--p1)", days:"Days 1–3",  desc:"Gather supplies, take stock, build the system" },
+  { num:2, name:"Phase 2: Storage Unit Assault", emoji:"🏚️", color:"var(--p2)", days:"Days 4–13", desc:"Sort, purge & box all 3 units — the hardest part first" },
+  { num:3, name:"Phase 3: Attic Adventure",   emoji:"🔦",  color:"var(--p3)", days:"Days 14–20", desc:"Clear the attic — Christmas + everything else" },
+  { num:4, name:"Phase 4: Guest Spaces",       emoji:"🛏️",  color:"var(--p4)", days:"Days 21–24", desc:"Guest bedroom, guest bath, dining room" },
+  { num:5, name:"Phase 5: Home Offices",       emoji:"💻",  color:"var(--p5)", days:"Days 25–27", desc:"Both offices — pack everything except active computers" },
+  { num:6, name:"Phase 6: Master Suite",       emoji:"🛁",  color:"var(--p6)", days:"Days 28–32", desc:"Master bedroom + bathroom" },
+  { num:7, name:"Phase 7: The Kitchen",        emoji:"🍳",  color:"var(--p7)", days:"Days 33–36", desc:"The most complex room — save daily essentials for last" },
+  { num:8, name:"Phase 8: Final Stretch",      emoji:"🚛",  color:"var(--p8)", days:"Days 37–40", desc:"Pack the last-use items, load the truck, HIT THE ROAD" },
+];
+
+// Sessions: type = work | break | meal
+// tasks: string[] (for work sessions)
+const SCHEDULE = [
+  // ── PHASE 1 ──────────────────────────────────────────────────────
+  {
+    day:1, date:"Mon, Mar 16", phase:1, isPower:false, isBuffer:false,
+    title:"SUPPLIES + PHOTO ASSESSMENT",
+    avail:"Key free until 1PM  •  Darrell free until 5PM",
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 10:00AM", tasks:[
+        "Take 'before' photos of every room (include all storage units today or tomorrow)",
+        "Write DAY 1 on the whiteboard — the countdown is officially real",
+        "Order or buy: 50+ medium boxes, 20 large, 20 small",
+        "Get packing tape (10+ rolls), thick Sharpies, colored labels/stickers",
+      ]},
+      { type:"break", label:"BREAK — Hearthstone / snack / whatever 🎮" },
+      { type:"work", label:"Optional Second Session", time:"Whenever", tasks:[
+        "Set up a packing supply station in one central spot (hallway or living room)",
+        "Set up donation staging area near the front door",
+      ]},
+    ],
+    done:"Day 1 done. ✓",
+    affirm:"You started. That is literally everything. The rest is just repeating this.",
+  },
+  {
+    day:2, date:"Tue, Mar 17", phase:1, isPower:false, isBuffer:false,
+    title:"BRAIN DUMP + DAILY ESSENTIALS PLAN",
+    avail:"Key works 9:30AM–5PM  •  Darrell free until 5PM  •  Evening together briefly",
+    sessions:[
+      { type:"work", label:"Darrell / User — Afternoon Session", time:"Any time", tasks:[
+        "Walk through every room — voice-memo or write down what needs to happen in each",
+        "Open each storage unit in your mind — photo now if not done yesterday",
+        "Identify your 'daily essentials' items: medicines, chargers, phone, toilet paper, coffee",
+        "Find one box and label it DAILY ESSENTIALS BOX — DO NOT PACK YET",
+        "Check box supply — order more now if you have fewer than 50",
+      ]},
+      { type:"break", label:"BREAK — video games / relax 🎮" },
+    ],
+    done:"Day 2 done. ✓",
+    affirm:"You have a plan. That is more than most people start with.",
+  },
+  {
+    day:3, date:"Wed, Mar 18", phase:1, isPower:false, isBuffer:true,
+    title:"EASY WIN — DONATIONS SETUP",
+    avail:"Key works 9:30AM–5:30PM  •  Darrell free until 5PM  •  Short day on purpose",
+    sessions:[
+      { type:"work", label:"Quick Win Session", time:"20–30 min, any time", tasks:[
+        "Call Salvation Army or Goodwill — schedule a pickup for around April 10–15",
+        "Grab 5–10 obvious throw-away items from anywhere in the house",
+        "Put them in trash or donation bag right now — instant dopamine",
+      ]},
+    ],
+    done:"Day 3 done. ✓  Short day was intentional. You're building the habit.",
+    affirm:"Short days are not lazy days. They're how you stay consistent with ADHD.",
+  },
+
+  // ── PHASE 2 ──────────────────────────────────────────────────────
+  {
+    day:4, date:"Thu, Mar 19", phase:2, isPower:true, isBuffer:false,
+    title:"⚡ STORAGE UNIT 1 — Sort & Box",
+    avail:"KEY OFF  •  DARRELL OFF  •  Everyone available — this is a POWER DAY",
+    supply:["Lots of trash bags (kitchen + contractor size)", "20 medium boxes + tape", "Markers for labeling", "Snacks & drinks for the car / unit"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Drive to Unit 1. Open it. Take photos before touching anything.",
+        "Pull everything toward the opening — make 3 physical zones: KEEP / DONATE / TRASH",
+      ]},
+      { type:"break", label:"BREAK 15 min — stretch, snack, walk around 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Keep zone-sorting everything — no packing yet, just sorting",
+        "Be honest: if you haven't used it in 2 years, it's probably donate",
+      ]},
+      { type:"meal", label:"LUNCH — minimum 45 min, leave the storage unit" },
+      { type:"work", label:"Session 3", time:"12:00 – 12:45PM", tasks:[
+        "Box and label everything in the KEEP zone: what room it goes to in Texas",
+        "Label format: [ROOM] — [brief contents] e.g. 'LIVING RM — holiday decor'",
+      ]},
+      { type:"break", label:"BREAK — Hearthstone / chill 🎮" },
+      { type:"work", label:"Session 4", time:"1:30 – 2:15PM", tasks:[
+        "Load donate pile into car for drop-off OR stack neatly to take later",
+        "Trash pile into bags and out",
+        "Stack KEEP boxes neatly inside unit, labels facing out",
+        "Lock unit. You're done here today.",
+      ]},
+    ],
+    done:"UNIT 1 SESSION 1 COMPLETE. ✓",
+    affirm:"Every item you sorted today is one you won't have to deal with in Texas.",
+  },
+  {
+    day:5, date:"Fri, Mar 20", phase:2, isPower:false, isBuffer:false,
+    title:"STORAGE UNIT 2 — Assess & Start",
+    avail:"Key works 7AM–2PM (Townhall)  •  Darrell OFF  •  Darrell solo AM, Key joins ~2:30PM",
+    supply:["Trash bags", "15 medium boxes", "Markers + labels"],
+    sessions:[
+      { type:"work", label:"Darrell Solo — Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Drive to Unit 2. Photos first.",
+        "Pull items to the front — start zone-sorting (KEEP / DONATE / TRASH)",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Darrell Solo — Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Keep sorting Unit 2 — get through as much as possible",
+      ]},
+      { type:"meal", label:"LUNCH" },
+      { type:"work", label:"Key joins — Afternoon Session", time:"2:30 – 3:15PM", tasks:[
+        "Box up whatever is in the KEEP zone so far",
+        "Stack neatly with labels out",
+      ]},
+    ],
+    done:"Unit 2 started. ✓",
+    affirm:"Darrell holding it down solo while Key works? That's teamwork.",
+  },
+  {
+    day:6, date:"Sat, Mar 21", phase:2, isPower:false, isBuffer:false,
+    title:"STORAGE UNIT 2 — Morning Blitz",
+    avail:"Key works 11:30AM  •  Darrell works 5PM  •  Morning only — leave by 11AM",
+    sessions:[
+      { type:"work", label:"All Three — Morning Session", time:"8:30 – 9:30AM", tasks:[
+        "All hands to Unit 2 — continue sorting",
+        "Goal: finish all zone-sorting for this unit",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"9:45 – 10:30AM", tasks:[
+        "Box and label remaining KEEP items",
+        "Trash bags out, donate pile staged",
+      ]},
+    ],
+    done:"Unit 2 nearly done. ✓",
+    affirm:"Two hours together before Key's shift. Short and powerful.",
+  },
+  {
+    day:7, date:"Sun, Mar 22", phase:2, isPower:false, isBuffer:false,
+    title:"STORAGE UNIT 3 — Assess Only",
+    avail:"Key works 12PM  •  Darrell works 5PM  •  Morning only",
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 9:45AM", tasks:[
+        "Drive to Unit 3 (10×15 — the big one). Take photos and video.",
+        "Walk through: note what's obviously trash, obviously Christmas, obviously keep",
+        "Don't move anything heavy today — this is recon only",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Light Session 2", time:"10:00 – 10:30AM", tasks:[
+        "Sort the very front section only — quick wins at the entrance",
+      ]},
+    ],
+    done:"Unit 3 assessed. ✓",
+    affirm:"Knowing what's in there is already half the battle.",
+  },
+  {
+    day:8, date:"Mon, Mar 23", phase:2, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Rest & Restock",
+    avail:"Key works 9:30AM–4:30PM  •  Darrell works 5PM  •  Intentional rest",
+    sessions:[
+      { type:"work", label:"Low Energy Task (optional)", time:"Any time", tasks:[
+        "Check box supply — order more if you have fewer than 30 remaining",
+        "Drop off any donate bags that have piled up",
+        "Optional: sort 1 small miscellaneous pile (one drawer, one shelf — that's it)",
+      ]},
+    ],
+    done:"Rest day honored. ✓",
+    affirm:"You've sorted 2 storage units in a week. REST IS PRODUCTIVE.",
+  },
+  {
+    day:9, date:"Tue, Mar 24", phase:2, isPower:false, isBuffer:false,
+    title:"STORAGE UNIT 2 — FINISH IT",
+    avail:"Key works 12PM  •  Darrell works 5PM  •  Key + Darrell morning",
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 9:45AM", tasks:[
+        "Final sort of Unit 2 — any remaining piles",
+        "Box everything in the KEEP zone",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Load donate items in car for a drop-off run",
+        "Stack KEEP boxes neatly, labels facing out",
+        "Write ✅ UNIT 2 DONE on the whiteboard — this is a real win",
+      ]},
+    ],
+    done:"UNIT 2 DONE! ✓",
+    affirm:"Two units down. One big one to go. You're ahead of schedule.",
+  },
+  {
+    day:10, date:"Wed, Mar 25", phase:2, isPower:false, isBuffer:false,
+    title:"STORAGE UNIT 3 — Big Push",
+    avail:"KEY OFF  •  Darrell works 5PM  •  Key + user all day",
+    supply:["More trash bags", "20+ boxes", "Labels", "Snacks — you'll be here a while"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "All hands to Unit 3 — zone-sort the first half",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Continue sorting — get through the full unit if possible",
+      ]},
+      { type:"meal", label:"LUNCH — leave the unit, eat real food" },
+      { type:"work", label:"Session 3", time:"12:00 – 12:45PM", tasks:[
+        "Box keeps, move trash bags out, stage donate pile",
+        "Label every single box before it goes back in",
+      ]},
+      { type:"break", label:"BREAK — video games / nap / snack 🎮" },
+      { type:"work", label:"Session 4", time:"2:00 – 2:45PM", tasks:[
+        "Finish whatever remains — stack keeps neatly",
+      ]},
+    ],
+    done:"Unit 3 major progress. ✓",
+    affirm:"Key's day off, Darrell's morning — full team energy. You're crushing this.",
+  },
+  {
+    day:11, date:"Thu, Mar 26", phase:2, isPower:true, isBuffer:false,
+    title:"⚡ UNIT 3 — FINISH IT",
+    avail:"KEY OFF  •  DARRELL OFF  •  POWER DAY — everyone available",
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Finish anything remaining in Unit 3 — final sort",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Box all remaining KEEP items with clear labels",
+      ]},
+      { type:"meal", label:"LUNCH" },
+      { type:"work", label:"Session 3", time:"12:00 – 12:45PM", tasks:[
+        "Donate pile organized and staged for pickup/drop-off",
+        "Trash bags out and gone",
+        "Stack boxes neatly — labels out",
+        "Write ✅ UNIT 3 DONE on the whiteboard",
+        "Write ✅ ALL STORAGE UNITS DONE on the whiteboard — THIS IS HUGE",
+      ]},
+    ],
+    done:"ALL THREE STORAGE UNITS DONE. ✓✓✓",
+    affirm:"Three storage units. Sorted, purged, boxed, labeled. Most people never do this. YOU DID.",
+  },
+  {
+    day:12, date:"Fri, Mar 27", phase:2, isPower:false, isBuffer:false,
+    title:"DONATE RUN + CELEBRATE",
+    avail:"Key works 7AM–2:30PM  •  Darrell OFF  •  All together by 2:30PM",
+    sessions:[
+      { type:"work", label:"Darrell — Morning", time:"9:00 – 11:00AM", tasks:[
+        "Load all donation staging items into vehicle(s)",
+        "Make one or two donate drop-off runs",
+      ]},
+      { type:"work", label:"All Three — Afternoon", time:"2:30PM+", tasks:[
+        "Final donation run if anything remains",
+        "Cross PHASE 2 — STORAGE UNITS off the whiteboard",
+        "Celebrate. Actually celebrate. Dinner out? Movie? Something.",
+      ]},
+    ],
+    done:"Storage unit phase complete. ✓",
+    affirm:"The hardest organizational work of this entire move is DONE.",
+  },
+  {
+    day:13, date:"Sat, Mar 28", phase:2, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Full Rest",
+    avail:"Key works 9AM–5PM  •  Darrell works 5PM  •  Rest day — no guilt",
+    sessions:[
+      { type:"work", label:"Truly Optional", time:"Only if you want to", tasks:[
+        "Restock snacks and drinks for packing sessions",
+        "Optional: sort ONE box of Christmas stuff (that's it — just one)",
+      ]},
+    ],
+    done:"Rest day honored. ✓",
+    affirm:"You did an enormous thing this week. Rest is not laziness.",
+  },
+
+  // ── PHASE 3 ──────────────────────────────────────────────────────
+  {
+    day:14, date:"Sun, Mar 29", phase:3, isPower:false, isBuffer:false,
+    title:"ATTIC — Recon Mission",
+    avail:"Key works 1PM  •  Darrell works 5PM  •  Morning only",
+    sessions:[
+      { type:"work", label:"Recon Session", time:"9:00 – 9:45AM", tasks:[
+        "Go up to the attic. Take photos and a slow video pan of EVERYTHING.",
+        "Don't move anything heavy — just look and mentally note categories",
+        "Identify: What's Christmas? What's trash? What's unknown?",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Light Session", time:"10:00 – 10:30AM", tasks:[
+        "Bring down ONLY obvious trash/items to donate — maybe 10 items",
+        "Do not start full clear — save energy for tomorrow",
+      ]},
+    ],
+    done:"Attic scouted. ✓",
+    affirm:"You know what's up there now. That alone reduces the anxiety.",
+  },
+  {
+    day:15, date:"Mon, Mar 30", phase:3, isPower:false, isBuffer:false,
+    title:"ATTIC — Christmas Purge",
+    avail:"KEY OFF  •  Darrell works 5PM  •  Key + user all day",
+    supply:["Boxes labeled XMAS (lots)", "Trash bags", "Sharpies", "Flashlight if needed"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Pull all Christmas and holiday items down from the attic",
+        "Make a 'be honest' pile: Do you need 4 sets of Christmas lights? Be ruthless.",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Box all Christmas keepers — label each: 'XMAS — [contents]'",
+        "E.g. 'XMAS — tree ornaments red/gold', 'XMAS — outdoor lights', etc.",
+      ]},
+      { type:"meal", label:"LUNCH" },
+      { type:"work", label:"Session 3", time:"12:00 – 12:45PM", tasks:[
+        "Finish boxing Christmas items",
+        "Stack all Christmas boxes together in one corner — they travel as a group",
+        "Write ✅ CHRISTMAS DONE on the whiteboard",
+      ]},
+    ],
+    done:"Christmas boxed and labeled. ✓",
+    affirm:"Sorting Christmas stuff with ADHD is an achievement. You did it.",
+  },
+  {
+    day:16, date:"Tue, Mar 31", phase:3, isPower:false, isBuffer:false,
+    title:"ATTIC — Non-Christmas Items",
+    avail:"Key works 12PM  •  Darrell works 5PM  •  Morning session",
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 9:45AM", tasks:[
+        "Pull down one section of non-Christmas attic items",
+        "Sort: KEEP / DONATE / TRASH",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Box and label all KEEP items from this session",
+        "Trash and donate out",
+      ]},
+    ],
+    done:"Attic non-Christmas progress. ✓",
+    affirm:"Keep chipping away. The attic won't win.",
+  },
+  {
+    day:17, date:"Wed, Apr 1", phase:3, isPower:false, isBuffer:true,
+    title:"EASY WIN — LAUNDRY ROOM",
+    avail:"Key works 9AM–4:30PM  •  Darrell works 5PM  •  Easy win day",
+    sessions:[
+      { type:"work", label:"Quick Win", time:"30 minutes, any time", tasks:[
+        "Pack everything in the laundry room EXCEPT daily-use detergent + dryer sheets",
+        "Label box: 'LAUNDRY — pack near top, open if doing laundry before fully unpacked'",
+        "Done. The laundry room is PACKED. Cross it off.",
+      ]},
+    ],
+    done:"LAUNDRY ROOM DONE in 30 minutes. ✓",
+    affirm:"Whole room, 30 minutes, done. Easy wins build real momentum.",
+  },
+  {
+    day:18, date:"Thu, Apr 2", phase:3, isPower:true, isBuffer:false,
+    title:"⚡ ATTIC — BIG PUSH",
+    avail:"KEY OFF  •  DARRELL OFF  •  POWER DAY — everyone available",
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "ALL HANDS — pull everything remaining from the attic down",
+        "Get it all down first, sort after",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Sort everything: KEEP / DONATE / TRASH",
+        "Be ruthless — if you forgot it was up there, you probably don't need it",
+      ]},
+      { type:"meal", label:"LUNCH — mandatory" },
+      { type:"work", label:"Session 3", time:"12:00 – 12:45PM", tasks:[
+        "Box all KEEP items with clear labels",
+        "Trash bags out, donate staged",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 4", time:"2:00 – 2:45PM", tasks:[
+        "Attic is empty (or nearly). Sweep it out.",
+        "Write ✅ ATTIC DONE on whiteboard",
+        "Celebrate — attic clearance is serious work",
+      ]},
+    ],
+    done:"ATTIC CLEARED. ✓",
+    affirm:"The attic is done. STORAGE UNITS are done. You've done the hardest part of this entire move.",
+  },
+  {
+    day:19, date:"Fri, Apr 3", phase:3, isPower:false, isBuffer:false,
+    title:"ATTIC WRAP-UP + DONATIONS",
+    avail:"Key works 8AM–4PM  •  Darrell OFF  •  Darrell solo AM, all three PM",
+    sessions:[
+      { type:"work", label:"Darrell Solo — Morning", time:"9:00 – 10:30AM", tasks:[
+        "Any last attic items down and boxed",
+        "Load donate items for drop-off run",
+      ]},
+      { type:"work", label:"All Three — Afternoon", time:"4:30PM+", tasks:[
+        "Donation drop-off run together if anything remains",
+        "Quick walk through of the now-clear attic — feel good about it",
+      ]},
+    ],
+    done:"Attic phase wrapped. ✓",
+    affirm:"Darrell solo'd the morning and the team finished together. That's how you do it.",
+  },
+  {
+    day:20, date:"Sat, Apr 4", phase:3, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Milestone Celebration",
+    avail:"Key works 9:30AM–5PM  •  Darrell works 5PM  •  Rest",
+    sessions:[
+      { type:"work", label:"Optional Only", time:"If energy is there", tasks:[
+        "Optional: one donation run",
+        "Check: do you have enough boxes for the inside rooms? Order now if not.",
+      ]},
+    ],
+    done:"Rest day honored. ✓",
+    affirm:"STORAGE UNITS + ATTIC = DONE. You've already outpacked most people's entire moving process. REST.",
+  },
+
+  // ── PHASE 4 ──────────────────────────────────────────────────────
+  {
+    day:21, date:"Sun, Apr 5", phase:4, isPower:false, isBuffer:false,
+    title:"GUEST BEDROOM — Closet Clear-Out",
+    avail:"Key works 12PM  •  Darrell works 5PM  •  Morning only",
+    supply:["Medium boxes", "Wardrobe box for hanging clothes", "Labels"],
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 9:45AM", tasks:[
+        "Empty the entire guest bedroom closet onto the bed",
+        "Sort: KEEP / DONATE — be honest, guest rooms collect stuff",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:30AM", tasks:[
+        "Box closet KEEP items — label: 'GUEST CLOSET — [contents]'",
+        "Donate pile to staging area",
+      ]},
+    ],
+    done:"Guest closet done. ✓",
+    affirm:"The guest room is going down. One session at a time.",
+  },
+  {
+    day:22, date:"Mon, Apr 6", phase:4, isPower:false, isBuffer:false,
+    title:"GUEST BEDROOM — Pack The Room",
+    avail:"Key works 11AM  •  Darrell works 5PM  •  Morning session all three",
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 10:30AM", tasks:[
+        "Pack all decorative items and bedside table contents",
+        "Strip the bed — bag and label linens: 'GUEST BED LINENS'",
+        "Pack any remaining items in the room",
+        "Write ✅ GUEST BEDROOM DONE on the whiteboard",
+      ]},
+    ],
+    done:"GUEST BEDROOM DONE. ✓",
+    affirm:"One whole room — completely done. More where that came from.",
+  },
+  {
+    day:23, date:"Tue, Apr 7", phase:4, isPower:true, isBuffer:false,
+    title:"⚡ GUEST BATH + DINING ROOM",
+    avail:"KEY OFF  •  DARRELL OFF  •  POWER DAY",
+    supply:["Small boxes", "Gallon Ziploc bags for bathroom items", "Bubble wrap or newspaper"],
+    sessions:[
+      { type:"work", label:"Session 1 — Guest Bathroom", time:"9:00 – 9:45AM", tasks:[
+        "Pack the entire guest bathroom — under sink, cabinet, all of it",
+        "Anything not actively in daily use: box it now",
+        "Label: 'GUEST BATH — [contents]'",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2 — House Sweep", time:"10:00 – 10:45AM", tasks:[
+        "Walk the house: any obvious lone items that are clearly 'pack now'?",
+        "Box random non-essential items from living spaces",
+      ]},
+      { type:"meal", label:"LUNCH" },
+      { type:"work", label:"Session 3 — Dining Room", time:"12:00 – 12:45PM", tasks:[
+        "Box all dining room decor, serving pieces, candles, tablecloths",
+        "Pack anything not used at the dining table regularly",
+        "Leave: table + chairs in place (stick a 'PACK LAST' note on them)",
+        "Write ✅ GUEST BATH DONE and ✅ DINING ROOM DONE on whiteboard",
+      ]},
+    ],
+    done:"Guest Bath + Dining Room DONE. ✓",
+    affirm:"A power day well used. Three rooms done. You're building serious momentum.",
+  },
+  {
+    day:24, date:"Wed, Apr 8", phase:4, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Mid-Move Check-In",
+    avail:"Key works 10AM–6PM  •  Darrell works 5PM  •  Rest day",
+    sessions:[
+      { type:"work", label:"Quick Admin Tasks", time:"15–20 min", tasks:[
+        "How are box supplies? Order more now if running low",
+        "Confirm donation pickup is still scheduled (Apr 10–15)",
+        "Check in: what rooms are left? Write the remaining list on the whiteboard",
+        "Optional: go through one bag of miscellaneous random items",
+      ]},
+    ],
+    done:"Mid-move check-in done. ✓",
+    affirm:"You're past the halfway point. The rooms left are doable. You know how to do this now.",
+  },
+
+  // ── PHASE 5 ──────────────────────────────────────────────────────
+  {
+    day:25, date:"Thu, Apr 9", phase:5, isPower:false, isBuffer:false,
+    title:"HOME OFFICE 1 — Pack It",
+    avail:"Key works 12PM  •  Darrell OFF  •  Morning together, Darrell continues solo",
+    supply:["Small boxes for books", "Bubble wrap or foam for monitors", "Ziploc bags for cables", "Cable ties"],
+    sessions:[
+      { type:"work", label:"Morning Session", time:"9:00 – 9:45AM", tasks:[
+        "Pack all books, binders, notebooks — one box per shelf",
+        "Label box spines with: 'OFFICE 1 — BOOKS [A–M]' etc.",
+        "Bag and rubber-band all cables — label each bag: 'OFFICE 1 CABLES'",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Pack desk items, decor, drawer contents",
+        "Stick a 'PACK LAST WEEK' note on the monitor/computer tower",
+        "Pack everything else in the room",
+        "Write ✅ OFFICE 1 NEARLY DONE on whiteboard",
+      ]},
+    ],
+    done:"Office 1 nearly done. ✓",
+    affirm:"One office packed. Just the computer setup left for the final week.",
+  },
+  {
+    day:26, date:"Fri, Apr 10", phase:5, isPower:false, isBuffer:false,
+    title:"HOME OFFICE 2 — Pack It",
+    avail:"Key works 10AM–5PM  •  Darrell OFF  •  Darrell solo, Key early morning",
+    supply:["Same as Office 1"],
+    sessions:[
+      { type:"work", label:"Key + Darrell — Early", time:"9:00 – 9:45AM", tasks:[
+        "Pack all books, binders, notebooks from Office 2",
+        "Bag all cables: 'OFFICE 2 CABLES'",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Darrell Solo — Session 2", time:"10:00+", tasks:[
+        "Pack desk items, decor, drawer contents",
+        "Note on computer: 'PACK LAST WEEK'",
+        "Write ✅ OFFICE 2 NEARLY DONE on whiteboard",
+      ]},
+    ],
+    done:"Office 2 nearly done. ✓",
+    affirm:"Both offices basically done. Computers are the only thing left in there.",
+  },
+  {
+    day:27, date:"Sat, Apr 11", phase:5, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Rest",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Intentional rest",
+    sessions:[
+      { type:"work", label:"Optional only", time:"Max 20 min", tasks:[
+        "Order more boxes / tape if running low",
+        "Check in on donation pickup status",
+      ]},
+    ],
+    done:"Rest day honored. ✓",
+    affirm:"You've done the attic, 3 storage units, guest spaces, and 2 offices. REST IS EARNED.",
+  },
+
+  // ── PHASE 6 ──────────────────────────────────────────────────────
+  {
+    day:28, date:"Sun, Apr 12", phase:6, isPower:false, isBuffer:false,
+    title:"MASTER BATHROOM — Pack It",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Morning session",
+    supply:["Small boxes", "Gallon Ziplocs for toiletries", "Note: check expiry dates on meds"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Pack everything under both sinks",
+        "Pack all cabinet and drawer contents",
+        "Go through medicines: toss anything expired, box everything else",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:30AM", tasks:[
+        "Pack decor, extra towels, non-daily items",
+        "Leave out: toothbrushes, daily soap, daily meds, hair tools you use every day",
+        "Stick 'PACK LAST DAY' note on what's staying out",
+        "Write ✅ MASTER BATH (almost) DONE on whiteboard",
+      ]},
+    ],
+    done:"Master bathroom mostly packed. ✓",
+    affirm:"Only the daily essentials left in the bathroom. That's as packed as it gets until moving day.",
+  },
+  {
+    day:29, date:"Mon, Apr 13", phase:6, isPower:false, isBuffer:false,
+    title:"MASTER BEDROOM — Closets + Non-Essentials",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Morning session",
+    supply:["Wardrobe boxes for hanging clothes", "Large bags for folded off-season clothes", "Labels"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Master closet: pull out ALL off-season clothes → wardrobe boxes or labeled bags",
+        "Shoes: pack all except 2 pairs per person",
+        "Donate pile: anything you haven't worn in 2 years",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Pack dresser drawers that aren't used daily (extra linens, off-season items)",
+        "Pack bedroom decor: pictures, shelves, lamps (except bedside)",
+        "Leave: bed, pillows, a few days of daily clothes — mark 'PACK LAST WEEK'",
+      ]},
+    ],
+    done:"Master bedroom closet + decor packed. ✓",
+    affirm:"The bedroom is almost there. Just the bed and daily clothes left.",
+  },
+  {
+    day:30, date:"Tue, Apr 14", phase:6, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Rest + Truck Check",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Rest",
+    sessions:[
+      { type:"work", label:"Important Admin", time:"20–30 min", tasks:[
+        "Confirm your moving truck reservation or trailer situation — dates correct?",
+        "Make sure you know where you're staying your first night in Texas",
+        "Check: do you have enough tape, bubble wrap, packing paper for the kitchen?",
+        "Order dish boxes if you haven't — kitchen needs specialty boxes",
+      ]},
+    ],
+    done:"Logistics confirmed. ✓",
+    affirm:"The admin work is not glamorous but it's what makes moving day actually work.",
+  },
+  {
+    day:31, date:"Wed, Apr 15", phase:6, isPower:false, isBuffer:false,
+    title:"MASTER BEDROOM — Finish It",
+    avail:"Darrell works 5PM  •  Key schedule TBD",
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Pack all remaining bedroom items except: bed frame + mattress (leave for last)",
+        "Pack remaining drawer contents",
+        "Box and label: 'MASTER BED — [contents]'",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:30AM", tasks:[
+        "Last pass through the master bedroom — check under the bed",
+        "Write ✅ MASTER BEDROOM DONE on the whiteboard",
+      ]},
+    ],
+    done:"MASTER BEDROOM DONE. ✓",
+    affirm:"Master suite is done. Kitchen is the last big room. You know how to do this.",
+  },
+  {
+    day:32, date:"Thu, Apr 16", phase:6, isPower:false, isBuffer:true,
+    title:"BUFFER DAY — Prep for Kitchen Phase",
+    avail:"Darrell OFF  •  Key schedule TBD",
+    supply:["Dish boxes (get 3–5 specialty dish boxes!)", "Packing paper or bubble wrap", "Extra tape"],
+    sessions:[
+      { type:"work", label:"Prep Session", time:"30 min", tasks:[
+        "Make sure you have dish boxes and packing paper before tomorrow",
+        "Optional: sort through pantry — what's going? What's trash? What's for road snacks?",
+      ]},
+    ],
+    done:"Kitchen phase prepped. ✓",
+    affirm:"Tomorrow the kitchen starts. You've done everything else. The kitchen is just boxes.",
+  },
+
+  // ── PHASE 7 ──────────────────────────────────────────────────────
+  {
+    day:33, date:"Fri, Apr 17", phase:7, isPower:false, isBuffer:false,
+    title:"KITCHEN — Non-Essentials",
+    avail:"Darrell OFF  •  Key schedule TBD",
+    supply:["Dish boxes", "Packing paper (wrap each dish individually)", "Bubble wrap for glasses", "Small/medium boxes"],
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Pack: all appliances you haven't used in 2+ months (stand mixer, waffle iron, etc.)",
+        "Pack: bakeware, specialty pots, anything holiday/seasonal",
+        "Wrap each appliance in paper or towels — label: 'KITCHEN — APPLIANCES'",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:45AM", tasks:[
+        "Pack: glassware and wine glasses (wrap every single one in packing paper)",
+        "Pack: rarely-used dishes, serving dishes, extra plates",
+        "Label: 'KITCHEN — FRAGILE GLASS — THIS SIDE UP'",
+      ]},
+    ],
+    done:"Kitchen non-essentials packed. ✓",
+    affirm:"The kitchen is the most time-consuming room. You're already into it. That's the hard part.",
+  },
+  {
+    day:34, date:"Sat, Apr 18", phase:7, isPower:false, isBuffer:false,
+    title:"KITCHEN — Middle Ground + Computer Setups",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Morning/afternoon",
+    sessions:[
+      { type:"work", label:"Session 1 — Offices", time:"9:00 – 9:45AM", tasks:[
+        "Pack both computer setups — wrap monitors carefully",
+        "Label all cords that are already in bags",
+        "Write ✅ BOTH OFFICES 100% DONE on whiteboard",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2 — Kitchen continues", time:"10:00 – 10:45AM", tasks:[
+        "Pack: all decor and non-essential drawer items (gadgets you rarely use)",
+        "Pack: most dishes — leave 4 plates, 4 cups, 4 sets of silverware out for final days",
+        "Pack: pantry items that are definitely going to Texas",
+      ]},
+    ],
+    done:"Kitchen day 2 done. ✓",
+    affirm:"Computers packed, kitchen halfway there. Getting real now.",
+  },
+  {
+    day:35, date:"Sun, Apr 19", phase:7, isPower:false, isBuffer:false,
+    title:"KITCHEN — Almost Done",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Morning session",
+    sessions:[
+      { type:"work", label:"Session 1", time:"9:00 – 9:45AM", tasks:[
+        "Pack remaining kitchen items",
+        "Leave out ONLY: coffee maker, 1 pot, 1 pan, 4 plates/cups/forks, snacks for road",
+        "Pack pantry — anything that won't be eaten before move day",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2", time:"10:00 – 10:30AM", tasks:[
+        "Pack the dining table decor if anything remains",
+        "Check: is the dining table going on the truck? Confirm now.",
+        "Write ✅ KITCHEN (mostly) DONE on whiteboard",
+      ]},
+    ],
+    done:"Kitchen nearly done. ✓",
+    affirm:"Just a few daily-use items left in the kitchen. The house is nearly packed.",
+  },
+  {
+    day:36, date:"Mon, Apr 20", phase:7, isPower:false, isBuffer:false,
+    title:"DAILY ESSENTIALS BOX — ASSEMBLE IT",
+    avail:"Darrell works 5PM  •  Key schedule TBD",
+    sessions:[
+      { type:"work", label:"Session 1 — Final Room Sweep", time:"9:00 – 9:45AM", tasks:[
+        "Pack remaining master bath daily items (leave overnight bags out)",
+        "Pack any last guest room or office stragglers",
+        "Do a full walk: is every room except kitchen packed?",
+      ]},
+      { type:"break", label:"BREAK 🎮" },
+      { type:"work", label:"Session 2 — DAILY ESSENTIALS BOX", time:"10:00 – 10:45AM", tasks:[
+        "Assemble the Daily Essentials Box — this goes on the truck LAST, off FIRST",
+        "Pack into it: toilet paper (a lot), hand soap, paper plates, plastic utensils",
+        "Pack: coffee + coffee maker, phone chargers, laptop charger",
+        "Pack: all medications you need daily",
+        "Pack: 2–3 days of clothes per person in a separate bag",
+        "Pack: pet food + pet supplies if applicable",
+        "Pack: cleaning spray + paper towels for Texas arrival",
+        "Pack: important documents (lease/closing docs, IDs, insurance cards)",
+        "Pack: road trip snacks + drinks for the drive",
+        "TAPE THE BOX SHUT AND LABEL IT BRIGHT: 'OPEN FIRST IN TEXAS 🌟'",
+      ]},
+    ],
+    done:"Daily Essentials Box assembled. ✓",
+    affirm:"The Daily Essentials Box is the single most important box you own right now. It's done.",
+  },
+
+  // ── PHASE 8 ──────────────────────────────────────────────────────
+  {
+    day:37, date:"Tue, Apr 21", phase:8, isPower:false, isBuffer:false,
+    title:"LOAD THE TRUCK — Day 1",
+    avail:"Darrell works 5PM  •  Key schedule TBD  •  Get the truck early",
+    sessions:[
+      { type:"work", label:"Load Session 1", time:"9:00 – 10:00AM", tasks:[
+        "Load heavy furniture first: couches, dressers, bed frames (keep mattress back)",
+        "Load large appliances",
+        "Load home office furniture",
+      ]},
+      { type:"break", label:"BREAK — water + rest 💧" },
+      { type:"work", label:"Load Session 2", time:"10:15 – 11:00AM", tasks:[
+        "Load boxes systematically — heaviest on bottom",
+        "Christmas boxes + attic boxes all in one section",
+        "Storage unit boxes (pre-labeled) go in last so you know where they are",
+      ]},
+      { type:"meal", label:"LUNCH — mandatory, you're lifting heavy things" },
+      { type:"work", label:"Load Session 3", time:"1:00 – 2:00PM", tasks:[
+        "Continue loading — fill the truck as much as possible today",
+        "Keep the Daily Essentials Box out of the truck for now",
+      ]},
+    ],
+    done:"Truck loading started. ✓",
+    affirm:"Everything you packed over the last 37 days is going on that truck. It's happening.",
+  },
+  {
+    day:38, date:"Wed, Apr 22", phase:8, isPower:false, isBuffer:false,
+    title:"LOAD THE TRUCK — Finish It",
+    avail:"Darrell works 5PM  •  Key schedule TBD",
+    sessions:[
+      { type:"work", label:"Load Session 1", time:"9:00 – 10:00AM", tasks:[
+        "Continue loading all remaining boxes",
+        "Load the dining table and chairs if going",
+        "Load any remaining furniture",
+      ]},
+      { type:"break", label:"BREAK 💧" },
+      { type:"work", label:"Load Session 2", time:"10:15 – 11:00AM", tasks:[
+        "Final box loading — check every room for anything missed",
+        "Keep out: bed + bedding (sleep tonight), last kitchen items, daily essentials bag",
+        "Truck should be nearly full — only tonight's sleep stuff in the house",
+      ]},
+    ],
+    done:"Truck almost completely loaded. ✓",
+    affirm:"One more day. Sleep in this house one last time tonight.",
+  },
+  {
+    day:39, date:"Thu, Apr 23", phase:8, isPower:false, isBuffer:false,
+    title:"LAST DAY IN THIS HOUSE",
+    avail:"Darrell OFF  •  Key schedule TBD  •  Final sweep day",
+    sessions:[
+      { type:"work", label:"Morning — Final Load", time:"9:00 – 10:00AM", tasks:[
+        "Load the bed frame and mattress onto the truck",
+        "Load the last kitchen items (coffee maker, the few plates/cups)",
+        "Load everything except the Daily Essentials Box and your overnight bags",
+      ]},
+      { type:"break", label:"BREAK — breathe, this is almost over" },
+      { type:"work", label:"Final Walk-Through", time:"10:15 – 11:00AM", tasks:[
+        "Walk every single room with your phone camera recording",
+        "Check: every closet, every cabinet, under every bed and sink",
+        "Check: attic hatch area, laundry room, garage",
+        "Take 'after' photos of every empty room",
+      ]},
+      { type:"work", label:"Final Final", time:"11:00AM+", tasks:[
+        "Load the Daily Essentials Box LAST onto the truck",
+        "Clean up as you go — sweep floors, wipe down surfaces",
+        "Confirm everything is off, unplugged, locked",
+        "Hand off keys or do whatever is needed for your lease/sale",
+        "Take one last photo outside the house together",
+      ]},
+    ],
+    done:"House cleared. Keys handed over. ✓",
+    affirm:"You did it. You packed up an entire life. You are READY.",
+  },
+  {
+    day:40, date:"Fri, Apr 24", phase:8, isPower:true, isBuffer:false, isMoveDay:true,
+    title:"🌟 MOVE DAY — DRIVE TO TEXAS",
+    avail:"Darrell OFF  •  Everyone together  •  TODAY IS THE DAY",
+    sessions:[
+      { type:"work", label:"Pre-Drive Checklist", time:"Before you leave", tasks:[
+        "Gas in every vehicle driving to Texas",
+        "Snacks and drinks packed and accessible (NOT in the truck)",
+        "Phones fully charged, car chargers ready",
+        "GPS set for your Texas destination",
+        "Daily Essentials Box accessible or in car — NOT buried in truck",
+        "Everyone has water, meds, and their important bag",
+      ]},
+      { type:"work", label:"THE DRIVE", time:"🌟 GO TIME", tasks:[
+        "Hit the road. You did everything. Trust the plan.",
+        "Drive safe. Rest stops every 2–3 hours.",
+        "WELCOME TO TEXAS. 🤠🌵",
+      ]},
+    ],
+    done:"YOU'RE IN TEXAS. ✓✓✓",
+    affirm:"You planned it. You worked the plan. Three people, one household, ADHD and all — and you did it. Welcome home. 🏳️‍🌈",
+  },
+];
+
+// ─────────────────────────────────────────────
+// RENDER ENGINE
+// ─────────────────────────────────────────────
+
+function getState() {
+  try { return JSON.parse(localStorage.getItem('gm_state') || '{}'); } catch { return {}; }
+}
+function saveState(s) {
+  localStorage.setItem('gm_state', JSON.stringify(s));
+}
+function resetProgress() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    localStorage.removeItem('gm_state');
+    location.reload();
+  }
+}
+
+function taskId(dayNum, sessionIdx, taskIdx) {
+  return `d${dayNum}_s${sessionIdx}_t${taskIdx}`;
+}
+function dayDoneId(dayNum) { return `day_done_${dayNum}`; }
+
+function allTasksForDay(day) {
+  const ids = [];
+  day.sessions.forEach((s, si) => {
+    if (s.tasks) s.tasks.forEach((_, ti) => ids.push(taskId(day.day, si, ti)));
+  });
+  return ids;
+}
+
+function buildDayCard(day, state) {
+  const allIds = allTasksForDay(day);
+  const checkedCount = allIds.filter(id => state[id]).length;
+  const dayDone = !!state[dayDoneId(day.day)];
+  const pct = allIds.length ? Math.round((checkedCount / allIds.length) * 100) : 0;
+
+  const phaseColor = `var(--p${day.phase})`;
+  let cardClass = 'day-card';
+  if (day.isPower) cardClass += ' power-day';
+  if (day.isBuffer) cardClass += ' buffer-day';
+  if (day.isMoveDay) cardClass += ' move-day';
+  if (dayDone) cardClass += ' done';
+
+  let badges = '';
+  if (day.isMoveDay) badges += '<span class="badge badge-move">MOVE DAY 🌟</span>';
+  else if (day.isPower) badges += '<span class="badge badge-power">⚡ POWER DAY</span>';
+  else if (day.isBuffer) badges += '<span class="badge badge-buffer">BUFFER</span>';
+  if (dayDone) badges += '<span class="badge badge-done">✓ DONE</span>';
+
+  // Sessions HTML
+  let sessionsHtml = '';
+  day.sessions.forEach((s, si) => {
+    if (s.type === 'break') {
+      sessionsHtml += `<div class="session session-break">
+        <div class="session-header">🎮 ${s.label}</div>
+      </div>`;
+    } else if (s.type === 'meal') {
+      sessionsHtml += `<div class="session session-meal">
+        <div class="session-header">🍕 ${s.label}</div>
+      </div>`;
+    } else {
+      let taskHtml = '';
+      (s.tasks || []).forEach((t, ti) => {
+        const id = taskId(day.day, si, ti);
+        const checked = !!state[id];
+        taskHtml += `<div class="task-item ${checked ? 'checked' : ''}" onclick="toggleTask('${id}', this)">
+          <div class="task-check"></div>
+          <div class="task-text">${t}</div>
+        </div>`;
+      });
+      sessionsHtml += `<div class="session session-work">
+        <div class="session-header">
+          ${s.label}
+          ${s.time ? `<span class="session-time">${s.time}</span>` : ''}
+        </div>
+        <div class="session-tasks">${taskHtml}</div>
+      </div>`;
+    }
+  });
+
+  // Supply box
+  let supplyHtml = '';
+  if (day.supply) {
+    supplyHtml = `<div class="supply-box">
+      <strong>📦 SUPPLIES NEEDED BEFORE YOU START:</strong>
+      <ul>${day.supply.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  const doneBtnClass = dayDone ? 'mark-done-btn is-done' : 'mark-done-btn';
+  const doneBtnText = dayDone ? '✓ Day marked complete!' : 'Mark day as complete ✓';
+
+  return `<div class="${cardClass}" id="day-card-${day.day}">
+    <div class="day-header" onclick="toggleDay(${day.day})">
+      <div class="day-num" style="border-color:${dayDone ? 'var(--success)' : phaseColor}">${day.day}</div>
+      <div class="day-meta">
+        <div class="day-date">Day ${day.day} — ${day.date}</div>
+        <div class="day-title">${day.title}</div>
+        <div class="day-avail">${day.avail}</div>
+      </div>
+      <div class="day-badges">${badges}</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="avail-note">👥 ${day.avail}</div>
+      ${supplyHtml}
+      ${sessionsHtml}
+      <div class="done-banner">
+        <div class="done-cta">DONE FOR TODAY — ${day.done}</div>
+        <div class="affirmation">${day.affirm}</div>
+      </div>
+      <button class="${doneBtnClass}" onclick="markDayDone(${day.day})">${doneBtnText}</button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const state = getState();
+  const root = document.getElementById('schedule-root');
+  let html = '';
+  let currentPhase = 0;
+
+  SCHEDULE.forEach(day => {
+    if (day.phase !== currentPhase) {
+      currentPhase = day.phase;
+      const p = PHASES[currentPhase - 1];
+      html += `<div class="phase-header phase-${currentPhase}">
+        <span class="phase-icon">${p.emoji}</span>
+        <div>
+          <h2>${p.name}</h2>
+          <p>${p.desc}</p>
+        </div>
+        <span class="phase-days">${p.days}</span>
+      </div>`;
+    }
+    html += buildDayCard(day, state);
+  });
+
+  root.innerHTML = html;
+  updateProgress(state);
+  updateCountdown();
+}
+
+function toggleDay(dayNum) {
+  const card = document.getElementById('day-card-' + dayNum);
+  card.classList.toggle('open');
+}
+
+function toggleTask(id, el) {
+  const state = getState();
+  state[id] = !state[id];
+  saveState(state);
+  el.classList.toggle('checked', !!state[id]);
+  updateProgress(state);
+}
+
+function markDayDone(dayNum) {
+  const state = getState();
+  const id = dayDoneId(dayNum);
+  state[id] = !state[id];
+  saveState(state);
+  const card = document.getElementById('day-card-' + dayNum);
+  const btn = card.querySelector('.mark-done-btn');
+  if (state[id]) {
+    card.classList.add('done');
+    btn.classList.add('is-done');
+    btn.textContent = '✓ Day marked complete!';
+  } else {
+    card.classList.remove('done');
+    btn.classList.remove('is-done');
+    btn.textContent = 'Mark day as complete ✓';
+  }
+  updateProgress(state);
+}
+
+function updateProgress(state) {
+  let total = 0, done = 0;
+  SCHEDULE.forEach(day => {
+    const ids = allTasksForDay(day);
+    total += ids.length;
+    done += ids.filter(id => state[id]).length;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('tasks-done-count').textContent = done;
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const diffMs = MOVE_DATE - now;
+  const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+  // Figure out today's day number
+  const startMs = new Date('2026-03-16');
+  const todayDayNum = Math.max(1, Math.min(40, Math.floor((now - startMs) / (1000 * 60 * 60 * 24)) + 1));
+
+  document.getElementById('days-left').textContent = diffDays;
+  document.getElementById('today-day-num').textContent = todayDayNum;
+}
+
+// Auto-open today's day
+function autoOpenToday() {
+  const now = new Date();
+  const start = new Date('2026-03-16');
+  const dayNum = Math.max(1, Math.min(40, Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1));
+  const card = document.getElementById('day-card-' + dayNum);
+  if (card) {
+    card.classList.add('open');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+
+render();
+autoOpenToday();
+</script>
+</body>
+</html>
